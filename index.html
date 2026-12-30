@@ -1968,7 +1968,7 @@ function quizQuestionHTML(q, idx, total) {
   const more = rec ? '<div class="q-explain">' +
       '<div class="plain-box"><div class="plain-label">先翻译题干</div><p>' + esc(q.plain || q.why) + '</p></div>' +
       '<div class="explain-block"><div class="explain-label">人话讲解</div><p>' + esc(q.why) + '</p></div>' +
-      '<div class="explain-block"><div class="explain-label">做题步骤</div><ol class="know-list">' + (q.steps || []).map(x => '<li>' + esc(x) + '</li>').join('') + '</ol></div>' +
+      ((q.steps && q.steps.length) ? '<div class="explain-block"><div class="explain-label">做题步骤</div><ol class="know-list">' + q.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol></div>' : '') +
       '<div class="case-trap"><b>易错提醒：</b>' + esc(q.trap) + '</div>' +
       (q.note ? '<div class="note-box">' + esc(q.note) + '</div>' : '') +
     '</div>' : '';
